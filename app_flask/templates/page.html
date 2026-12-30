@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --hosp-primary: #0f766e;
+      --hosp-primary-hover: #0d5e58;
+      --hosp-primary-soft: #e6f4f2;
+      --hosp-bg: #f4f7f9;
+      --hosp-border: #e2e8f0;
+      --hosp-text: #1e293b;
+      --hosp-muted: #64748b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--hosp-bg);
+      color: var(--hosp-text);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar-hosp {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--hosp-border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background-color: var(--hosp-primary);
+      color: #fff;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .navbar-hosp .nav-link {
+      color: var(--hosp-muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .navbar-hosp .nav-link:hover {
+      color: var(--hosp-primary);
+      background-color: var(--hosp-primary-soft);
+    }
+
+    .navbar-hosp .nav-link.active {
+      color: var(--hosp-primary);
+      background-color: var(--hosp-primary-soft);
+      font-weight: 600;
+    }
+
+    /* Cards & Surfaces */
+    .surface-card {
+      background: #ffffff;
+      border: 1px solid var(--hosp-border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Buttons */
+    .btn-hosp {
+      background-color: var(--hosp-primary);
+      border-color: var(--hosp-primary);
+      color: #fff;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 0.5rem 1.15rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-hosp:hover,
+    .btn-hosp:focus {
+      background-color: var(--hosp-primary-hover);
+      border-color: var(--hosp-primary-hover);
+      color: #fff;
+    }
+
+    /* Forms */
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control,
+    .form-select {
+      border-color: #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      padding: 0.52rem 0.78rem;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--hosp-primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    /* Search bar */
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrapper .bi-search {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--hosp-muted);
+      pointer-events: none;
+    }
+
+    .search-wrapper .form-control {
+      padding-left: 2.5rem;
+    }
+
+    /* Tables */
+    .table-hosp {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    .table-hosp thead th {
+      background-color: #f8fafc;
+      color: var(--hosp-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--hosp-border);
+      white-space: nowrap;
+    }
+
+    .table-hosp tbody td {
+      padding: 0.75rem 1rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--hosp-text);
+    }
+
+    .table-hosp tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-hosp tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .count-badge {
+      background-color: var(--hosp-primary-soft);
+      color: var(--hosp-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .empty-state {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: var(--hosp-muted);
+    }
+
+    .empty-state i {
+      font-size: 1.75rem;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-hosp sticky-top px-3 px-lg-4 py-2">
+  <div class="container-xl d-flex align-items-center justify-content-between gap-3 flex-wrap p-0">
+    <div class="d-flex align-items-center gap-2 gap-md-4 flex-wrap">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark m-0 me-1" href="#">
+        <span class="brand-icon"><i class="bi bi-hospital"></i></span>
+        <span>Hospital</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 flex-wrap">
+        {% for endpoint, label in menu %}
+          <a class="nav-link {% if request.endpoint == endpoint %}active{% endif %}"
+             href="{{ url_for(endpoint) }}">{{ label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if session.user %}
+      <form method="post" action="{{ url_for('logout') }}" class="m-0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-outline-secondary rounded-3 d-flex align-items-center gap-1 px-3 py-2">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign out</span>
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</nav>
+
+<main class="container-xl py-4 px-3 px-lg-4">
+  <!-- Page Header -->
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-0">{{ title }}</h1>
+    </div>
+
+    {% if search is not none %}
+      <form class="d-flex gap-2 w-100" style="max-width: 440px;">
+        <div class="search-wrapper">
+          <i class="bi bi-search"></i>
+          <input class="form-control" name="q" value="{{ search }}"
+                 placeholder="Patient name, phone or Ghana Card">
+        </div>
+        <button class="btn btn-hosp flex-shrink-0">Search</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <!-- Flash Messages -->
+  {% for kind, text in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ kind }} alert-dismissible fade show border-0 shadow-sm rounded-3 d-flex align-items-center gap-2 mb-3" role="alert">
+      {% if kind == 'success' %}
+        <i class="bi bi-check-circle-fill"></i>
+      {% elif kind in ['danger', 'error'] %}
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      {% else %}
+        <i class="bi bi-info-circle-fill"></i>
+      {% endif %}
+      <div>{{ text }}</div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+
+  <!-- Forms -->
+  {% for form in forms %}
+    <form method="post" class="surface-card p-4 mb-4">
+      <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+        <h2 class="h6 fw-bold text-dark mb-0">{{ form.heading }}</h2>
+      </div>
+
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="row g-3">
+        {% for f in form.fields %}
+          {% if f.type == 'hidden' %}
+            <input type="hidden" name="{{ f.name }}" value="{{ f.value }}">
+          {% else %}
+            <div class="col-12 col-md-6">
+              <label class="form-label w-100 mb-0">{{ f.label }}
+                {% if f.required %}<span class="text-danger">*</span>{% endif %}
+                {% if f.options is not none %}
+                  <select class="form-select mt-1" name="{{ f.name }}" {% if f.required %}required{% endif %}>
+                    {% for value, text in f.options %}
+                      <option value="{{ value }}" {% if value == f.value %}selected{% endif %}>{{ text }}</option>
+                    {% endfor %}
+                  </select>
+                {% else %}
+                  <input class="form-control mt-1" type="{{ f.type }}" name="{{ f.name }}" value="{{ f.value }}"
+                         {% if f.type == 'number' %}step="any"{% endif %}
+                         {% if f.required %}required{% endif %}>
+                {% endif %}
+              </label>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="mt-4 pt-2 border-top d-flex justify-content-end">
+        <button class="btn btn-hosp d-inline-flex align-items-center gap-2">
+          <i class="bi bi-check2-circle"></i>
+          <span>{{ form.button }}</span>
+        </button>
+      </div>
+    </form>
+  {% endfor %}
+
+  <!-- Data Tables -->
+  {% for heading, rows in tables %}
+    <section class="surface-card overflow-hidden mb-4">
+      <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom bg-white">
+        <h2 class="h6 fw-bold mb-0">{{ heading }}</h2>
+        <span class="count-badge">{{ rows|length }} {{ 'record' if rows|length == 1 else 'records' }}</span>
+      </div>
+
+      {% if rows %}
+        <div class="table-responsive">
+          <table class="table table-hosp align-middle">
+            <thead>
+              <tr>
+                {% for key in rows[0] %}
+                  <th>{{ key.replace('_', ' ')|capitalize }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr>
+                  {% for v in row.values() %}
+                    <td>{{ v if v is not none else '—' }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <i class="bi bi-inbox"></i>
+          <p class="mb-0 fw-medium">No records found.</p>
+        </div>
+      {% endif %}
+    </section>
+  {% endfor %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

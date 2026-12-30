@@ -1,0 +1,9 @@
+
+pg_dumpall --roles-only -f roles.sql
+pg_dump -Fc -d hospital -f hospital.dump
+createdb hospital_restore
+pg_restore --exit-on-error -d hospital_restore hospital.dump
+psql -d hospital -c "SELECT count(*), sum(balance) FROM bills"
+psql -d hospital_restore -c "SELECT count(*), sum(balance) FROM bills"
+
+
